@@ -1,0 +1,76 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "===== CGPA CALCULATOR =====" << endl;
+    cout << "Enter number of courses: ";
+    cin >> n;
+
+  
+    char grade[100];
+    int credit[100];
+
+    float gradePoint[100];
+    float totalCredits = 0;
+    float totalGradePoints = 0;
+
+   
+    for (int i = 0; i < n; i++) {
+        cout << "\n--- Course " << i + 1 << " ---" << endl;
+
+        cout << "Enter Grade (A/B/C/D/F): ";
+        cin >> grade[i];
+
+        cout << "Enter Credit Hours: ";
+        cin >> credit[i];
+
+        if (grade[i] == 'A') {
+            gradePoint[i] = 4.0;
+        }
+        else if (grade[i] == 'B') {
+            gradePoint[i] = 3.0;
+        }
+        else if (grade[i] == 'C') {
+            gradePoint[i] = 2.0;
+        }
+        else if (grade[i] == 'D') {
+            gradePoint[i] = 1.0;
+        }
+        else if (grade[i] == 'F') {
+            gradePoint[i] = 0.0;
+        }
+        else {
+            cout << "Invalid grade entered! Please re-enter.\n";
+            i--; 
+            continue;
+        }
+
+        
+        totalCredits = totalCredits + credit[i];
+        totalGradePoints = totalGradePoints + (gradePoint[i] * credit[i]);
+    }
+
+
+    float cgpa = totalGradePoints / totalCredits;
+
+    
+    cout << "\n\n===== RESULT =====" << endl;
+
+    for (int i = 0; i < n; i++) {
+        cout << "Course " << i + 1 << endl;
+        cout << "Grade: " << grade[i] << endl;
+        cout << "Credit Hours: " << credit[i] << endl;
+        cout << "Grade Points: " << gradePoint[i] << endl;
+        cout << "----------------------" << endl;
+    }
+
+    cout << "Total Credit Hours: " << totalCredits << endl;
+    cout << "Total Grade Points: " << totalGradePoints << endl;
+    cout << "Final CGPA: " << cgpa << endl;
+
+    cout << "\nThank you for using CGPA Calculator!" << endl;
+
+    return 0;
+}
